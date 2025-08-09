@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geçmiş Kayıtlar - Havalandırma & Hava Kalitesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-fan me-2"></i>
+                Havalandırma & Hava Kalitesi Hesaplayıcısı
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="/gecmis">
+                    <i class="fas fa-history me-1"></i>Geçmiş
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">
+                            <i class="fas fa-history me-2"></i>
+                            Hava Kalitesi Geçmiş Kayıtları
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        {% if records %}
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Tarih</th>
+                                            <th>Sıcaklık (°C)</th>
+                                            <th>Nem (%)</th>
+                                            <th>CO₂ (PPM)</th>
+                                            <th>Alan (m²)</th>
+                                            <th>Kişi</th>
+                                            <th>Skor</th>
+                                            <th>Durum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for record in records %}
+                                        <tr>
+                                            <td>{{ record.timestamp.strftime('%d.%m.%Y %H:%M') }}</td>
+                                            <td>{{ record.temperature }}</td>
+                                            <td>{{ record.humidity }}</td>
+                                            <td>{{ record.co2_level }}</td>
+                                            <td>{{ record.room_area }}</td>
+                                            <td>{{ record.people_count }}</td>
+                                            <td>
+                                                <span class="badge bg-primary fs-6">{{ record.air_quality_score }}/100</span>
+                                            </td>
+                                            <td>
+                                                {% if record.air_quality_score >= 80 %}
+                                                    <span class="badge bg-success">Mükemmel</span>
+                                                {% elif record.air_quality_score >= 60 %}
+                                                    <span class="badge bg-primary">İyi</span>
+                                                {% elif record.air_quality_score >= 40 %}
+                                                    <span class="badge bg-warning">Orta</span>
+                                                {% elif record.air_quality_score >= 20 %}
+                                                    <span class="badge bg-danger">Kötü</span>
+                                                {% else %}
+                                                    <span class="badge bg-dark">Tehlikeli</span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-5">
+                                <i class="fas fa-database fa-3x text-muted mb-3"></i>
+                                <h5 class="text-muted">Henüz kayıt bulunmuyor</h5>
+                                <p class="text-muted">Ana sayfada hava kalitesi hesaplaması yaparak ilk kaydınızı oluşturun.</p>
+                                <a href="/" class="btn btn-primary">
+                                    <i class="fas fa-calculator me-2"></i>Hesaplama Yap
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

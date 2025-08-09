@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Hakkında - SmartAirScore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold text-primary">
+                <i class="fas fa-wind me-3"></i>SmartAirScore
+            </h1>
+            <p class="lead text-muted">
+                AI Tabanlı Hava Kalitesi Skorlama Sistemi
+            </p>
+        </div>
+
+        <!-- About Content -->
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Proje Hakkında
+                </h4>
+            </div>
+            <div class="card-body">
+                <p class="lead">
+                    SmartAirScore, ortamınızın hava kalitesini değerlendirmek için geliştirilmiş 
+                    yapay zeka destekli bir web uygulamasıdır.
+                </p>
+                
+                <h5 class="text-primary mt-4">Özellikler</h5>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check-circle text-success me-2"></i>AI destekli hava kalitesi skorlama</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Gerçek zamanlı hesaplama</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Detaylı sonuç analizi</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Geçmiş kayıt saklama</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Kişiselleştirilmiş öneriler</li>
+                    <li><i class="fas fa-check-circle text-success me-2"></i>Modern ve kullanıcı dostu arayüz</li>
+                </ul>
+
+                <h5 class="text-primary mt-4">Hesaplama Parametreleri</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light mb-3">
+                            <div class="card-body">
+                                <h6><i class="fas fa-thermometer-half text-warning me-2"></i>Sıcaklık</h6>
+                                <p class="small text-muted mb-0">İdeal aralık: 18-24°C</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light mb-3">
+                            <div class="card-body">
+                                <h6><i class="fas fa-tint text-info me-2"></i>Nem</h6>
+                                <p class="small text-muted mb-0">İdeal aralık: %30-60</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light mb-3">
+                            <div class="card-body">
+                                <h6><i class="fas fa-leaf text-success me-2"></i>CO₂ Seviyesi</h6>
+                                <p class="small text-muted mb-0">İdeal aralık: 400-1000 ppm</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 bg-light mb-3">
+                            <div class="card-body">
+                                <h6><i class="fas fa-users text-primary me-2"></i>Kişi Sayısı</h6>
+                                <p class="small text-muted mb-0">Kişi başına alan hesaplaması</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="text-primary mt-4">Skorlama Sistemi</h5>
+                <div class="row">
+                    <div class="col-md-3 text-center">
+                        <div class="score-badge excellent mb-2">
+                            <span class="score-range">80-100</span>
+                            <span class="score-label">Mükemmel</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="score-badge good mb-2">
+                            <span class="score-range">60-79</span>
+                            <span class="score-label">İyi</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="score-badge fair mb-2">
+                            <span class="score-range">40-59</span>
+                            <span class="score-label">Orta</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="score-badge poor mb-2">
+                            <span class="score-range">20-39</span>
+                            <span class="score-label">Kötü</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="score-badge dangerous d-inline-block">
+                        <span class="score-range">0-19</span>
+                        <span class="score-label">Tehlikeli</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technology Stack -->
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-code me-2"></i>
+                    Teknoloji Stack'i
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fab fa-python fa-3x text-primary mb-2"></i>
+                        <h6>Python</h6>
+                        <p class="small text-muted">Backend Framework</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fab fa-html5 fa-3x text-warning mb-2"></i>
+                        <h6>HTML/CSS</h6>
+                        <p class="small text-muted">Frontend Design</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fab fa-js-square fa-3x text-success mb-2"></i>
+                        <h6>JavaScript</h6>
+                        <p class="small text-muted">Interactive Features</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fas fa-database fa-3x text-info mb-2"></i>
+                        <h6>SQLite</h6>
+                        <p class="small text-muted">Database</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fab fa-bootstrap fa-3x text-primary mb-2"></i>
+                        <h6>Bootstrap</h6>
+                        <p class="small text-muted">UI Framework</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <i class="fas fa-brain fa-3x text-success mb-2"></i>
+                        <h6>AI Algorithm</h6>
+                        <p class="small text-muted">Machine Learning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-envelope me-2"></i>
+                    İletişim
+                </h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">
+                    Sorularınız veya önerileriniz için bizimle iletişime geçin.
+                </p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <i class="fas fa-envelope fa-2x text-primary mb-2"></i>
+                        <h6>E-posta</h6>
+                        <p class="small text-muted">info@smartairscore.com</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-globe fa-2x text-success mb-2"></i>
+                        <h6>Website</h6>
+                        <p class="small text-muted">www.smartairscore.com</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="fas fa-phone fa-2x text-info mb-2"></i>
+                        <h6>Telefon</h6>
+                        <p class="small text-muted">+90 212 XXX XX XX</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.score-badge {
+    padding: 1rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    min-width: 120px;
+}
+
+.score-badge.excellent {
+    background: linear-gradient(135deg, #28a745, #20c997);
+}
+
+.score-badge.good {
+    background: linear-gradient(135deg, #007bff, #17a2b8);
+}
+
+.score-badge.fair {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+}
+
+.score-badge.poor {
+    background: linear-gradient(135deg, #dc3545, #e83e8c);
+}
+
+.score-badge.dangerous {
+    background: linear-gradient(135deg, #6f42c1, #dc3545);
+}
+
+.score-range {
+    display: block;
+    font-size: 1.2rem;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+</style>
+{% endblock %}

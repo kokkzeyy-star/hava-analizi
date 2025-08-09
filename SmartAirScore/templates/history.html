@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+
+{% block title %}Geçmiş Kayıtlar - SmartAirScore{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-primary">
+                <i class="fas fa-history me-2"></i>
+                Geçmiş Kayıtlar
+            </h2>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+                <i class="fas fa-plus me-1"></i>
+                Yeni Hesaplama
+            </a>
+        </div>
+
+        {% if records %}
+            <!-- Charts Section -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                <i class="fas fa-chart-line me-2"></i>
+                                Haftalık Hava Kalitesi Trendi
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="weeklyChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card shadow-lg">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Aylık Hava Kalitesi Ortalaması
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="monthlyChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Records Table -->
+            <div class="card shadow-lg">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-table me-2"></i>
+                        Son 20 Kayıt
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Tarih</th>
+                                    <th>Konum</th>
+                                    <th>Sıcaklık</th>
+                                    <th>Nem</th>
+                                    <th>CO₂</th>
+                                    <th>Alan</th>
+                                    <th>Kişi</th>
+                                    <th>Havalandırma</th>
+                                    <th>Skor</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in records %}
+                                <tr>
+                                    <td>
+                                        <small class="text-muted">
+                                            {{ record.timestamp.strftime('%d.%m.%Y %H:%M') }}
+                                        </small>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-map-marker-alt text-primary me-1"></i>
+                                        {{ record.location }}
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-thermometer-half text-warning me-1"></i>
+                                        {{ record.temperature }}°C
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-tint text-info me-1"></i>
+                                        {{ record.humidity }}%
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-leaf text-success me-1"></i>
+                                        {{ record.co2_level }} ppm
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-ruler-combined text-secondary me-1"></i>
+                                        {{ record.room_area }} m²
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-users text-primary me-1"></i>
+                                        {{ record.people_count }}
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-fan text-info me-1"></i>
+                                        {% if record.ventilation_status == 'excellent' %}
+                                            <span class="badge bg-success">Mükemmel</span>
+                                        {% elif record.ventilation_status == 'good' %}
+                                            <span class="badge bg-primary">İyi</span>
+                                        {% elif record.ventilation_status == 'fair' %}
+                                            <span class="badge bg-warning">Orta</span>
+                                        {% elif record.ventilation_status == 'poor' %}
+                                            <span class="badge bg-danger">Kötü</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Yok</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <strong class="score-display" data-score="{{ record.air_quality_score }}">
+                                            {{ record.air_quality_score }}
+                                        </strong>
+                                    </td>
+                                    <td>
+                                        {% if record.air_quality_score >= 80 %}
+                                            <span class="badge bg-success">Mükemmel</span>
+                                        {% elif record.air_quality_score >= 60 %}
+                                            <span class="badge bg-primary">İyi</span>
+                                        {% elif record.air_quality_score >= 40 %}
+                                            <span class="badge bg-warning">Orta</span>
+                                        {% elif record.air_quality_score >= 20 %}
+                                            <span class="badge bg-danger">Kötü</span>
+                                        {% else %}
+                                            <span class="badge bg-dark">Tehlikeli</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h3 class="text-primary">{{ records|length }}</h3>
+                            <p class="text-muted mb-0">Toplam Kayıt</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h3 class="text-success">{{ "%.1f"|format(records|map(attribute='air_quality_score')|sum / records|length) }}</h3>
+                            <p class="text-muted mb-0">Ortalama Skor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h3 class="text-info">{{ records|selectattr('air_quality_score', '>=', 80)|list|length }}</h3>
+                            <p class="text-muted mb-0">Mükemmel Skor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h3 class="text-warning">{{ records|selectattr('air_quality_score', '<', 40)|list|length }}</h3>
+                            <p class="text-muted mb-0">Düşük Skor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <i class="fas fa-database fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">Henüz kayıt bulunmuyor</h4>
+                <p class="text-muted">İlk hava kalitesi ölçümünüzü yapmak için aşağıdaki butona tıklayın.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-calculator me-2"></i>
+                    İlk Hesaplamayı Yap
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.score-display {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Haftalık grafik
+    const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
+    const weeklyChart = new Chart(weeklyCtx, {
+        type: 'line',
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Hava Kalitesi Skoru',
+                data: [],
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        stepSize: 20
+                    }
+                }
+            }
+        }
+    });
+
+    // Aylık grafik
+    const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+    const monthlyChart = new Chart(monthlyCtx, {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [{
+                label: 'Hava Kalitesi Skoru',
+                data: [],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 206, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        stepSize: 20
+                    }
+                }
+            }
+        }
+    });
+
+    // Haftalık veri yükle
+    fetch('/api/chart-data/weekly')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const labels = data.data.map(item => item.date);
+                const scores = data.data.map(item => item.score);
+                
+                weeklyChart.data.labels = labels;
+                weeklyChart.data.datasets[0].data = scores;
+                weeklyChart.update();
+            }
+        })
+        .catch(error => console.error('Haftalık veri yüklenirken hata:', error));
+
+    // Aylık veri yükle
+    fetch('/api/chart-data/monthly')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const labels = data.data.map(item => item.week);
+                const scores = data.data.map(item => item.score);
+                
+                monthlyChart.data.labels = labels;
+                monthlyChart.data.datasets[0].data = scores;
+                monthlyChart.update();
+            }
+        })
+        .catch(error => console.error('Aylık veri yüklenirken hata:', error));
+});
+</script>
+{% endblock %}
